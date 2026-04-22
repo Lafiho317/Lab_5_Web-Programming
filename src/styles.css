@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: #333;
+    padding: 30px 10px;
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+}
+
+/* Прибираємо сітку з body, бо в React все обгорнуто в #root */
+#root {
+    max-width: 850px;
+    min-height: 1100px;
+    margin: 0 auto;
+    background-color: #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 38% 62%;
+    grid-template-rows: auto auto auto auto auto;
+    background: linear-gradient(to right, #e5e8e8 0%, #e5e8e8 38%, #ffffff 38%, #ffffff 100%);
+}
+
+#root>div {
+    display: contents;
+}
+
+/* Пунктирна рамка (імітація дизайн-макету) */
+#root::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    border: 1px dashed #999;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Світла крива у верхньому лівому кутку */
+#root::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 38%;
+    height: 350px;
+    background-color: #dadddd;
+    border-bottom-right-radius: 80%;
+    border-bottom-left-radius: 20%;
+    z-index: 0;
+}
+
+main {
+    /* Дозволяє дітям (section) бути безпосередніми елементами гріда body */
+    display: contents;
+}
+
+/* РУЧНЕ ПОЗИЦІОНУВАННЯ ЕЛЕМЕНТІВ В GRID */
+header {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 60px 40px 30px;
+    z-index: 2;
+}
+
+#about {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    padding: 60px 30px 30px;
+    z-index: 2;
+}
+
+#education {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 10px 40px 30px;
+    z-index: 2;
+}
+
+#experience {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 10px 40px 30px;
+    z-index: 2;
+}
+
+#skills {
+    grid-column: 2;
+    grid-row: 4;
+    padding: 10px 40px 60px;
+    z-index: 2;
+}
+
+footer {
+    grid-column: 1;
+    grid-row: 3 / 6;
+    padding: 10px 30px 60px;
+    z-index: 2;
+}
+
+/* --- HEADER (Ім'я та Посада) --- */
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    color: #111;
+}
+
+header p {
+    font-size: 1.3rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #444;
+    margin: 0;
+}
+
+header nav {
+    display: none;
+    /* Ховаємо навігацію для стилю друкованого резюме */
+}
+
+/* --- SECTION TITLES --- */
+h2 {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: #000;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+}
+
+#about h2 {
+    color: #436ea3;
+    border-bottom: 1px solid #999;
+    padding-bottom: 5px;
+}
+
+#education h2,
+#experience h2,
+#skills h2 {
+    border-bottom: 1px solid #000;
+    padding-bottom: 5px;
+}
+
+/* --- ФОТО ПРОФІЛЮ (Додано через ::before, оскільки в HTML його немає) --- */
+#about::before {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin: 0 auto 40px;
+    background-image: url(' ');
+    background-size: cover;
+    background-position: center;
+    border: 5px solid #aebfd1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#about p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0;
+}
+
+/* --- FOOTER (Контакти acting as left sidebar data) --- */
+footer p:first-child {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: #436ea3;
+    text-transform: uppercase;
+    border-bottom: 1px solid #999;
+    padding-bottom: 5px;
+    margin: 0 0 20px 0;
+}
+
+/* Зміна тексту "Зв'яжіться зі мною:" на "КОНТАКТНА ІНФОРМАЦІЯ" */
+footer p:first-child {
+    font-size: 0;
+}
+
+footer p:first-child::before {
+    content: "КОНТАКТНА ІНФОРМАЦІЯ";
+    font-size: 1.15rem;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+footer ul li {
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #333;
+}
+
+footer ul li a {
+    display: block;
+    font-weight: 400;
+    color: #cc6633;
+    /* Помаранчевий колір посилань */
+    text-decoration: none;
+    text-transform: none;
+    margin-top: 3px;
+    word-break: break-all;
+}
+
+/* Копірайт внизу колонки */
+footer p:last-child {
+    font-size: 0.75rem;
+    color: #777;
+    margin-top: 50px;
+    text-align: center;
+}
+
+/* --- ТАЙМЛАЙН (ОСВІТА ТА ДОСВІД) --- */
+#education ol,
+#experience ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#education li,
+#experience>ul>li {
+    margin-bottom: 25px;
+}
+
+#education h3,
+#experience h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #000;
+    margin: 0 0 5px 0;
+}
+
+#education p,
+#experience p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+    color: #222;
+}
+
+#education li>p:first-of-type,
+#experience>ul>li>p:first-of-type {
+    font-style: italic;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+#experience ul ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+#experience ul ul li {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+/* --- НАВИЧКИ (Перетворення списку на смуги прогресу) --- */
+#skills>p {
+    display: none;
+}
+
+#skills ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#skills ul li {
+    position: relative;
+    padding-bottom: 25px;
+}
+
+#skills ul li strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* Ховаємо звичайний текст і залишаємо тільки strong */
+#skills ul li {
+    font-size: 0;
+}
+
+#skills ul li strong {
+    font-size: 0.95rem;
+}
+
+/* Фонова сіра смуга */
+#skills ul li::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    height: 16px;
+    background-color: #d9d9d9;
+}
+
+/* Рівень прогресу (синя смуга) */
+#skills ul li::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 16px;
+    background-color: #6d8eb9;
+    z-index: 1;
+}
+
+#skills ul li:nth-child(1)::before {
+    width: 45%;
+    content: "75%";
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 5px;
+    font-size: 0.65rem;
+    color: #fff;
+    font-weight: bold;
+}
+
+#skills ul li:nth-child(2)::before {
+    width: 50%;
+    content: "85%";
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 5px;
+    font-size: 0.65rem;
+    color: #fff;
+    font-weight: bold;
+}
+
+#skills ul li:nth-child(3)::before {
+    width: 60%;
+    content: "100%";
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 5px;
+    font-size: 0.65rem;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Адаптивність */
+@media (max-width: 800px) {
+    #root {
+        display: block;
+        background: #fff;
+    }
+
+    #root::before,
+    #root::after {
+        display: none;
+    }
+
+    main {
+        display: block;
+    }
+
+    header,
+    #about,
+    #education,
+    #experience,
+    #skills,
+    footer {
+        padding: 30px;
+    }
+
+    #about,
+    footer {
+        background-color: #e5e8e8;
+    }
+}
